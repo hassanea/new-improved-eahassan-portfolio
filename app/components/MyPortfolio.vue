@@ -29,7 +29,7 @@
               </template>
             </base-button>
           </div>
-          <div id="portfolio-wrapper" class="grid grid-cols-1 md:grid-cols-2">
+          <grid id="portfolio-wrapper" :cols="2">
             <transition-group name="portfolio">
               <div
                 v-for="(project, index) in filterProjects"
@@ -44,7 +44,7 @@
               </div>
             </transition-group>
             <p v-if="hasNoResults" class="no-results">No results found!</p>
-          </div>
+          </grid>
 
           <client-only>
             <div class="slideshow">
@@ -296,13 +296,7 @@ watch(filterProjects, (value) => {
 
 .slideshow {
   display: flex;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
   justify-content: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
 }
 .slideshow .btn:hover svg {

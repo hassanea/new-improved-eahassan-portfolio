@@ -8,11 +8,11 @@
     >
       <template v-for="item in sortedItems" :key="item.path">
         <li
-          class="bread-crumb-item mx-3 mt-2.5 mb-0 inline-block p-0.5"
           v-if="item.meta.depth <= currentRouteInfo.depth"
+          class="bread-crumb-item mx-3 mt-2.5 mb-0 inline-block p-0.5"
         >
           <nuxt-link
-            :to="item.path === currentRouteInfo.path ? '#' : item.path"
+            :to="item.path === currentRouteInfo.path ? '' : item.path"
             class="bread-crumb-link inline-block rounded-md p-1.5 font-sans font-normal hover:bg-light hover:text-website focus:border-[3px] focus:border-solid focus:border-yellow-500 focus:outline-none active:shadow-md active:shadow-website"
             :class="{
               'rounded-md bg-website p-1.5 font-bold hover:bg-light hover:text-website focus:border-[3px] focus:border-solid focus:border-yellow-500 focus:outline-none active:shadow-website':
@@ -28,44 +28,44 @@
 </template>
 
 <script setup>
-  defineOptions({
-    name: 'BaseBreadcrumbs',
-  });
+defineOptions({
+  name: "BaseBreadcrumbs",
+});
 
-  const props = defineProps({
-    label: {
-      type: String,
-      required: false,
-      default: 'Breadcrumbs',
+const props = defineProps({
+  label: {
+    type: String,
+    required: false,
+    default: "Breadcrumbs",
+  },
+  items: {
+    type: Array,
+    required: false,
+    default: () => {
+      return [];
     },
-    items: {
-      type: Array,
-      required: true,
-      default: () => {
-        return [];
-      },
-    },
-  });
+  },
+});
 
-  const route = useRoute();
-  const currentRouteInfo = ref({
-    depth: 0,
-    path: '',
-  });
+const route = useRoute();
+const currentRouteInfo = ref({
+  depth: 0,
+  path: "",
+});
 
-  const sortedItems = computed(() => {
-    return [...props.items].sort((a, b) => a?.meta?.depth - b?.meta?.depth);
-  });
+const sortedItems = computed(() => {
+  return [...props.items].sort((a, b) => a?.meta?.depth - b?.meta?.depth);
+});
 
-  watch(
-    route,
-    value => {
-      const { matched } = value;
-      currentRouteInfo.value.path = matched[0].path;
-      currentRouteInfo.value.depth = matched[0].meta.depth;
-    },
-    { immediate: true },
-  );
+watch(
+  route,
+  (value) => {
+    const { matched } = value;
+    currentRouteInfo.value.path = matched[0].path;
+    currentRouteInfo.value.depth = matched[0].meta.depth;
+  },
+  { immediate: true },
+);
 </script>
 
 <style lang="css" scoped></style>

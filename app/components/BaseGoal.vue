@@ -8,28 +8,28 @@
 </template>
 
 <script setup>
-  defineOptions({
-    name: 'BaseGoal',
-  });
-  const props = defineProps({
-    goal: {
-      type: String,
-      required: false,
+defineOptions({
+  name: "BaseGoal",
+});
+const props = defineProps({
+  goal: {
+    type: String,
+    required: false,
+  },
+  variant: {
+    type: String,
+    required: false,
+    default: "goal",
+    validator(value) {
+      return ["goal", "cert"].includes(value);
     },
-    variant: {
-      type: String,
-      required: false,
-      default: 'goal',
-      validator(value) {
-        return ['goal', 'cert'].includes(value);
-      },
-    },
-  });
+  },
+});
 
-  const goalClasses = computed(() => {
-    return {
-      'marker:content-["⭐️"]': props.variant === 'goal',
-      'marker:content-["📜"]': props.variant === 'cert',
-    };
-  });
+const goalClasses = computed(() => {
+  return {
+    'before:content-["⭐️"] before:mr-1.25': props.variant === "goal",
+    'before:content-["📜"] before:mr-1.25': props.variant === "cert",
+  };
+});
 </script>

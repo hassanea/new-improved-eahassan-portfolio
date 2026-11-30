@@ -3,8 +3,9 @@
     v-if="project"
     class="block h-auto w-full overflow-y-scroll rounded-t-[1.875rem] rounded-l-[1.25rem] rounded-r-[1.875rem] rounded-b-[1.25rem] border-[5px] border-solid border-secondary bg-[#b2c4c8] text-dark"
   >
-    <div
-      class="mx-auto my-0 grid h-auto w-full min-w-80 grid-cols-1 place-content-center place-items-center p-6 text-center font-sans2 md:max-w-[80%] md:p-7 lg:max-w-[90%] lg:p-8 xl:max-w-[90%] 2xl:max-w-[80%]"
+    <grid
+      :col="1"
+      class="mx-auto my-0 h-auto w-full min-w-80 place-content-center place-items-center p-6 text-center font-sans2 md:max-w-[80%] md:p-7 lg:max-w-[90%] lg:p-8 xl:max-w-[90%] 2xl:max-w-[80%]"
     >
       <h3
         class="lightbox-title mx-0 my-4 line-clamp-3 font-sans text-xl leading-normal font-bold text-pretty text-dark uppercase italic md:my-5 md:text-2xl lg:my-6 lg:text-[1.625rem] xl:text-2-5xl"
@@ -66,41 +67,41 @@
           <span v-if="!isMobile"> View Project Page </span>
         </nuxt-link>
       </div>
-    </div>
+    </grid>
   </figcaption>
 </template>
 
 <script setup>
-  import { useMediaQuery } from '@vueuse/core';
-  import BaseBadge from './BaseBadge.vue';
-  defineOptions({
-    name: 'BaseCaption',
-  });
-  const props = defineProps({
-    project: {
-      type: Object,
-      required: true,
-    },
-  });
+import { useMediaQuery } from "@vueuse/core";
+import BaseBadge from "./BaseBadge.vue";
+defineOptions({
+  name: "BaseCaption",
+});
+const props = defineProps({
+  project: {
+    type: Object,
+    required: true,
+  },
+});
 
-  const isMobile = useMediaQuery('(min-width: 320px) and (max-width: 480px)');
+const isMobile = useMediaQuery("(min-width: 320px) and (max-width: 480px)");
 
-  const completeProjectPath = computed(() => {
-    if (!props.project) return '';
-    return `/projects/${props.project.id}`;
-  });
+const completeProjectPath = computed(() => {
+  if (!props.project) return "";
+  return `/projects/${props.project.id}`;
+});
 
-  const LinkMobileClass = computed(() => {
-    return { 'hover:rounded-full': isMobile.value };
-  });
+const LinkMobileClass = computed(() => {
+  return { "hover:rounded-full": isMobile.value };
+});
 
-  const IconMobileClass = computed(() => {
-    return { 'mr-0': isMobile.value };
-  });
+const IconMobileClass = computed(() => {
+  return { "mr-0": isMobile.value };
+});
 </script>
 
 <style lang="css" scoped>
-  .lightbox-title {
-    text-shadow: 5px 2.5px 10px #0a4aaa;
-  }
+.lightbox-title {
+  text-shadow: 5px 2.5px 10px #0a4aaa;
+}
 </style>

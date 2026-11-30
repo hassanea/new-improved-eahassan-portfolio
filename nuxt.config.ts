@@ -96,7 +96,7 @@ export default defineNuxtConfig({
   hub: {
     database: true,
   },
-  css: ["./app/assets/css/main.css"],
+  css: ["~/assets/css/main.css"],
   sentry: {
     org: "ev-corp",
     project: "eahassan-portfolio",
