@@ -77,3 +77,7 @@ if (!projects.value) {
   });
 }
 </script>
+
+<style lang="css" scoped>
+/* @import "../../assets/css/main.css"; */
+</style>

@@ -100,7 +100,7 @@
                 <p
                   class="my-1 text-center font-sans2 text-sm leading-normal font-bold text-balance text-dark capitalize italic ordinal md:text-base"
                 >
-                  <time :datetime="currentDate"> {{ currentFormatDate }} </time>
+                  <!-- <time :datetime="currentDate"> {{ currentFormatDate }} </time> -->
                 </p>
                 <lazy-base-button
                   v-tooltip.left="'Clear LocalStorage Data'"
@@ -132,7 +132,7 @@
                   @update:model-value="switchLocalePath"
                 /> -->
 
-                <lazy-base-button
+                <!-- <lazy-base-button
                   v-for="locale in locales"
                   :key="locale.code"
                   variant="btn-no-mg"
@@ -141,9 +141,9 @@
                   :label="`Switch to ${locale.name}`"
                   v-tooltip.left="`${locale.name}`"
                   >{{ locale.name }}
-                </lazy-base-button>
+                </lazy-base-button> -->
 
-                <lazy-base-button
+                <!-- <lazy-base-button
                   variant="btn-no-mg"
                   @click="$pwa?.install()"
                   @keydown.enter="$pwa?.install()"
@@ -153,9 +153,9 @@
                   <template #icon>
                     <lazy-font-awesome icon="fa-solid fa-desktop-arrow-down" />
                   </template>
-                </lazy-base-button>
+                </lazy-base-button> -->
 
-                <lazy-base-button
+                <!-- <lazy-base-button
                   variant="btn-no-mg"
                   @click="$pwa?.updateServiceWorker()"
                   @keydown.enter="$pwa?.updateServiceWorker()"
@@ -178,7 +178,7 @@
                     height="20"
                   />
                   <lazy-font-awesome v-else icon="fa-solid fa-xmark" />
-                </span>
+                </span> -->
               </grid>
             </template>
           </base-drop-down-menu>
@@ -193,17 +193,17 @@
 import { useMediaQuery } from "@vueuse/core";
 import { useFocusTrap } from "@/composables/useFocusTrap";
 import { useMyColorMode } from "~/composables/useMyColorMode";
-import { useLocaleDate } from "@/composables/useLocale";
+// import { useLocaleDate } from "@/composables/useLocale";
 import { removeLocalStorageData } from "@/utils";
 import BaseDropDownMenu from "./BaseDropDownMenu.vue";
 
-import { usePortfolioStore } from "../../stores/usePortfolioStore";
+// import { usePortfolioStore } from "../../stores/usePortfolioStore";
 
-const store = usePortfolioStore();
+// const store = usePortfolioStore();
 
-const { currentDate } = storeToRefs(store);
+// const { currentDate } = storeToRefs(store);
 
-const { locale, locales, setLocale, setLocaleCookie } = useI18n();
+// const { locale, locales, setLocale, setLocaleCookie } = useI18n();
 // const switchLocalePath = useSwitchLocalePath();
 
 // const availableLocales = computed(() => {
@@ -254,7 +254,7 @@ const colorScheme = useState("color-mode");
 const isDark = useState("is-dark-mode");
 
 // @ts-ignore
-const currentFormatDate = useLocaleDate(currentDate, locale.value);
+// const currentFormatDate = useLocaleDate(currentDate, locale.value);
 
 defineOptions({
   name: "BaseNavbar",
@@ -294,12 +294,12 @@ const closeMobileNavigation = () => {
   emit("handle-close");
 };
 
-const handleLocaleChange = (currentLocale: string) => {
-  // @ts-ignore
-  setLocale(currentLocale);
-  // @ts-ignore
-  setLocaleCookie(currentLocale);
-};
+// const handleLocaleChange = (currentLocale: string) => {
+//   // @ts-ignore
+//   setLocale(currentLocale);
+//   // @ts-ignore
+//   setLocaleCookie(currentLocale);
+// };
 
 const stop = onClickOutside(navEl, closeMobileNavigation);
 

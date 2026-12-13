@@ -4,11 +4,11 @@
     <NuxtPwaManifest />
     <NuxtLoadingIndicator />
     <NuxtRouteAnnouncer />
-    <UApp :locale="locales[locale]">
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UApp>
+    <!-- <UApp :locale="locales[locale]">
+        </UApp> -->
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
 
     <div
       class="absolute bottom-[1%] left-[10%] z-300 rounded-xl bg-light text-center"
@@ -75,7 +75,7 @@
       </base-drop-down-menu>
     </div>
 
-    <div>
+    <!-- <div>
       <ClientOnly>
         <div
           v-if="$pwa?.offlineReady || $pwa?.needRefresh"
@@ -112,7 +112,7 @@
           </div>
         </div>
       </ClientOnly>
-    </div>
+    </div> -->
   </div>
 
   <dev-only>
@@ -163,7 +163,7 @@
 </template>
 
 <script setup lang="ts">
-import * as locales from "@nuxt/ui/locale";
+// import * as locales from "@nuxt/ui/locale";
 import { useMyColorMode } from "@/composables/useMyColorMode";
 import { useReducedMotion } from "@/composables/useReducedMotion";
 import { useContrast } from "@/composables/useContrast";
@@ -174,11 +174,11 @@ const store = usePortfolioStore();
 
 const { currentDate } = storeToRefs(store);
 
-const { locale } = useI18n();
+// const { locale } = useI18n();
 
-const lang = computed(() => locales[locale?.value]?.code);
+// const lang = computed(() => locales[locale?.value]?.code);
 
-const dir = computed(() => locales[locale?.value]?.dir);
+// const dir = computed(() => locales[locale?.value]?.dir);
 
 const { initializeMediaFeature, setMyColorMode, cleanUpMyColorMode } =
   useMyColorMode();
@@ -196,7 +196,7 @@ const isNoPreference = useState("reduce-switch");
 const isTransparent = useState("tranparent-switch");
 
 const { $pwa } = useNuxtApp();
-const toast = useToast();
+// const toast = useToast();
 const displayCookieBanner = ref(false);
 const showA11y = ref(false);
 const currentRoute = useRoute();
@@ -225,18 +225,18 @@ onMounted(() => {
   console.log("Mounted");
   initializeMediaFeature(setMyColorMode);
 
-  if ($pwa?.offlineReady) {
-    toast.add({
-      title: "Work Offline?",
-      description: "App ready to work offline.",
-    });
-  }
+  // if ($pwa?.offlineReady) {
+  //   toast.add({
+  //     title: "Work Offline?",
+  //     description: "App ready to work offline.",
+  //   });
+  // }
   useHead({
     title: routeName,
     titleTemplate: `Evan Hassan's Portfolio | Aspiring Web Developer | %s`,
     htmlAttrs: {
-      lang: lang.value,
-      dir: dir.value,
+      // lang: lang.value,
+      // dir: dir.value,
       class: {
         dark: () => colorMode.value === "dark",
         light: () => colorMode.value === "light",
